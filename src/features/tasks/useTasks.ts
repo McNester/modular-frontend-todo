@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAsync } from '../../shared/hooks/useAsync'
+import { useNotifications } from '../notifications'
 import { createTask, getTasks, updateTaskStatus, type Task, type TaskStatus } from './tasksApi'
 
 const nextStatus: Record<TaskStatus, TaskStatus> = {
@@ -11,11 +12,13 @@ const nextStatus: Record<TaskStatus, TaskStatus> = {
 export function useTasks() {
   const { status, data, error, reload } = useAsync(getTasks)
   const [actionError, setActionError] = useState<string | null>(null)
+  const { notify } = useNotifications()
 
   async function addTask(title: string) {
     setActionError(null)
     try {
       await createTask(title)
+      notify(`Task "${title}" created`)
       reload()
     } catch (e) {
       setActionError((e as Error).message)
@@ -25,7 +28,8 @@ export function useTasks() {
   async function advanceTask(task: Task) {
     setActionError(null)
     try {
-      await updateTaskStatus(task.id, nextStatus[task.status])
+      const updated = await updateTaskStatus(task.id, nextStatus[task.status])
+      notify(`Task "${updated.title}" moved to ${updated.status}`)
       reload()
     } catch (e) {
       setActionError((e as Error).message)

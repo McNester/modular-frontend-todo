@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useNotifications } from '../features/notifications'
 
 export type PageName = 'dashboard' | 'tasks' | 'notifications' | 'settings' | 'profile'
 
@@ -17,6 +18,8 @@ type Props = {
 }
 
 export function Layout({ page, onNavigate, children }: Props) {
+  const { unreadCount } = useNotifications()
+
   return (
     <div className="container">
       <header>
@@ -29,6 +32,7 @@ export function Layout({ page, onNavigate, children }: Props) {
               onClick={() => onNavigate(link.name)}
             >
               {link.label}
+              {link.name === 'notifications' && unreadCount > 0 && ` (${unreadCount})`}
             </button>
           ))}
         </nav>
