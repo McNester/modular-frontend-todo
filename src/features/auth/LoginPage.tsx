@@ -19,9 +19,11 @@ export function LoginPage() {
   }
 
   return (
-    <div className="container">
-      <h1>Sign in</h1>
-      <LoginForm loading={loading} error={error} onSubmit={handleSubmit} />
+    <div className="login">
+      <div className="login-box">
+        <h1>Sign in</h1>
+        <LoginForm loading={loading} error={error} onSubmit={handleSubmit} />
+      </div>
     </div>
   )
 }
