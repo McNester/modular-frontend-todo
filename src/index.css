@@ -183,6 +183,7 @@ ul.list li > :last-child {
 
 .bar-label {
   width: 90px;
+  white-space: nowrap;
   color: #555;
 }
 
@@ -247,6 +248,6 @@ label.check {
   }
 
   .bar-label {
-    width: 72px;
+    width: 80px;
   }
 }
