@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Layout, type PageName } from './Layout'
 import { Page } from '../shared/components/Page'
 import { AuthProvider, LoginPage, ProfilePage, useAuth } from '../features/auth'
+import { TasksPage } from '../features/tasks'
 
 function Shell() {
   const { user } = useAuth()
@@ -13,7 +14,9 @@ function Shell() {
 
   return (
     <Layout page={page} onNavigate={setPage}>
-      {page === 'profile' ? <ProfilePage /> : <Page title={page}>Coming soon</Page>}
+      {page === 'tasks' && <TasksPage />}
+      {page === 'profile' && <ProfilePage />}
+      {page !== 'tasks' && page !== 'profile' && <Page title={page}>Coming soon</Page>}
     </Layout>
   )
 }
