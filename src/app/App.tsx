@@ -3,6 +3,7 @@ import { Layout, type PageName } from './Layout'
 import { Page } from '../shared/components/Page'
 import { AuthProvider, LoginPage, ProfilePage, useAuth } from '../features/auth'
 import { TasksPage } from '../features/tasks'
+import { DashboardPage } from '../features/dashboard'
 
 function Shell() {
   const { user } = useAuth()
@@ -14,9 +15,10 @@ function Shell() {
 
   return (
     <Layout page={page} onNavigate={setPage}>
+      {page === 'dashboard' && <DashboardPage />}
       {page === 'tasks' && <TasksPage />}
       {page === 'profile' && <ProfilePage />}
-      {page !== 'tasks' && page !== 'profile' && <Page title={page}>Coming soon</Page>}
+      {(page === 'notifications' || page === 'settings') && <Page title={page}>Coming soon</Page>}
     </Layout>
   )
 }
