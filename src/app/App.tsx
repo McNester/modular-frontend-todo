@@ -1,3 +1,13 @@
+import { useState } from 'react'
+import { Layout, type PageName } from './Layout'
+import { Page } from '../shared/components/Page'
+
 export default function App() {
-  return <h1>Modular Front</h1>
+  const [page, setPage] = useState<PageName>('dashboard')
+
+  return (
+    <Layout page={page} onNavigate={setPage}>
+      <Page title={page}>Coming soon</Page>
+    </Layout>
+  )
 }
