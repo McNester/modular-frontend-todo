@@ -192,3 +192,11 @@ ul.list li {
   width: 24px;
   text-align: right;
 }
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
